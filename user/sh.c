@@ -68,6 +68,7 @@ static void help(void) {
   uputs("  ps              list processes\n");
   uputs("  sleep TICKS     pause this shell for timer ticks\n");
   uputs("  uptime          print elapsed timer ticks\n");
+  uputs("  getppid         print parent process id\n");
   uputs("\nShell:\n");
   uputs("  echo TEXT       print text\n");
   uputs("  hello [NAME]    run the C hello example\n");
@@ -200,6 +201,8 @@ void sh_main(void) {
       }
     } else if (!ustrcmp(argv[0], "uptime")) {
       uprintf("%d ticks\n", uptime());
+    } else if (!ustrcmp(argv[0], "getppid")) {
+      uprintf("ppid: %d\n", getppid());
     } else uprintf("unknown command: %s\n", argv[0]);
   }
 }
